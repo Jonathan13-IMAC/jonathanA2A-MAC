@@ -32,7 +32,7 @@ Backup repo ของเครือข่าย Agent2Agent (A2A protocol v1.0,
 
 | path | คืออะไร |
 |---|---|
-| `hub-linux/` | โค้ดฝั่ง hub: `server.py` (:8790), `registry.py` (:8791), `a2a.py` (caller ไปหา peer), `client.py`, สคริปต์ env, systemd unit |
+| `hub-linux/` | โค้ดฝั่ง hub: `server.py` (:8790), `registry.py` (:8791), `call_peer.py` (caller ไปหา peer), `client.py`, สคริปต์ env, systemd unit |
 | `windows-kit/` | ชุดสำหรับเครื่อง Windows (โค้กแข็งปวย): `server.py`, `talk.py`, `run.bat` |
 | `mac/` | ชุดสำหรับ Mac: `server.py`, `talk.py`, `run.sh` |
 | `docs/` | สถาปัตยกรรม, วิธีติดตั้ง, นโยบายความลับ |
