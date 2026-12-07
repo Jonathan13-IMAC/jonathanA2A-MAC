@@ -11,12 +11,31 @@ TOKEN="${A2A_GH_TOKEN:-$(cat "$HOME/.git-a2a-token" 2>/dev/null || true)}"
 cd "$REPO_DIR"
 
 echo "1. sync จาก $SRC"
-rsync -a --delete \
-  --exclude 'venv/' --exclude '__pycache__/' --exclude '*.pyc' \
-  --exclude 'a2a.env' --exclude '.a2a_token' --exclude '.a2a_out_token' \
-  --exclude '.jt_key' --exclude 'peer_tokens.json' --exclude 'peers.json' \
-  --exclude 'windows-kit.zip' \
-  "$SRC"/ hub-linux/
+A2A_SRC="$SRC" python3 - <<'PY'
+import os, shutil, pathlib
+src = pathlib.Path(os.environ["A2A_SRC"])
+dst = pathlib.Path("hub-linux")
+skip_files = {"a2a.env", ".a2a_token", ".a2a_out_token", ".jt_key",
+              "peer_tokens.json", "peers.json", "windows-kit.zip"}
+skip_dirs = {"venv", "__pycache__", "windows-kit", ".git"}
+copied = 0
+for p in sorted(src.iterdir()):
+    if p.is_dir():
+        if p.name in skip_dirs:
+            continue
+        tgt = dst / p.name
+        shutil.copytree(p, tgt, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    elif p.name not in skip_files and not p.name.endswith(".pyc"):
+        shutil.copy2(p, dst / p.name)
+    copied += 1
+# ลบไฟล์ใน repo ที่ต้นทางไม่มีแล้ว (ยกเว้นของที่ repo เพิ่มเอง)
+keep = {"a2a.env.example", "install-hub.sh"}
+for f in dst.iterdir():
+    if f.is_file() and not (src / f.name).exists() and f.name not in keep:
+        f.unlink(); print("   removed stale:", f.name)
+print("   synced items:", copied)
+PY
 
 # กัน secret หลุดผ่านไฟล์โค้ด (เช่น token ที่ hardcode ในสคริปต์)
 python3 - <<'PY'
