@@ -54,7 +54,7 @@ Mac จะรายงานตัวเข้า registry `:8791` เอง —
 
 ```bash
 # จาก hub ไปหา peer ที่ลงทะเบียนแล้ว
-cd ~/a2a && ./venv/bin/python a2a.py --peer mac "ทดสอบจาก hub"
+cd ~/a2a && ./venv/bin/python call_peer.py --peer mac "ทดสอบจาก hub"
 # ทะเบียน peer
 curl -s http://10.20.11.179:8791/peers | jq .
 ```
@@ -68,4 +68,5 @@ curl -s http://10.20.11.179:8791/peers | jq .
 | peer ไม่โผล่ใน `peers.json` | เครื่อง peer ยังไม่ start หรือ firewall บล็อกขาออกไป :8791 |
 | hub เรียก peer ไม่ติด | firewall ขาเข้า 8790 ของ peer ยังไม่เปิด (Windows: run as admin) |
 | ตอบช้ามาก/ timeout | 9Router ตอบช้า — ตั้ง timeout ≥180s, เช็ก `systemctl status 9router` |
+| 8790 ไม่เปิด / service restart ไม่หยุด (crash-loop) | มีไฟล์ชื่อ `a2a.py` ในโฟลเดอร์บังแพ็กเกจ `a2a` ของ SDK — เปลี่ยนชื่อเป็น `call_peer.py` แล้ว restart |
 | `peers.json` ค้าง IP เก่า | รีสตาร์ท peer ให้รายงานตัวใหม่ หรือลบ entry นั้นทิ้ง |

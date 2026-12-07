@@ -42,7 +42,7 @@ registry เป็น LAN-only, ไม่เก็บ secret, endpoint: `POST /r
 |---|---|
 | `server.py` | A2A server :8790 ของ Jonathan-T (agent card, executor, เรียก 9Router) |
 | `registry.py` | registry :8791 (peers + แจก kit zip) |
-| `a2a.py` | caller: hub → peer ปลายทาง (อ่าน `peers.json` + `peer_tokens.json`) |
+| `call_peer.py` | caller: hub → peer ปลายทาง (อ่าน `peers.json` + `peer_tokens.json`) — **ห้ามตั้งชื่อ `a2a.py`** เพราะจะบังแพ็กเกจ `a2a` |
 | `client.py` | caller แบบระบุ URL/token ตรง ๆ (ใช้ทดสอบ) |
 | `make-kit-env.py` | สร้าง `windows-kit/a2a.env` จากค่าจริงตอนรัน (กัน secret รั่วผ่าน agent) |
 | `set_a2a_env.py`, `fix_a2a_env.py` | ตั้ง/ซ่อม `a2a.env` ของ hub |
