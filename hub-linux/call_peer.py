@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Linux -> peer (e.g. Windows) A2A caller. Reads peers.json written by the registry.
-# Usage: python a2a.py [--peer windows] [--url http://IP:PORT] [--token T] "message"
+# Usage: python call_peer.py [--peer windows] [--url http://IP:PORT] [--token T] "message"
 import json, os, sys, uuid, asyncio
 from pathlib import Path
 import httpx
@@ -58,4 +58,5 @@ async def main():
                 print("REPLY:", p.get("text", p))
         print("STATE:", task.get("status", {}).get("state"))
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
