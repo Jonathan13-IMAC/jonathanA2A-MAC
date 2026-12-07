@@ -1,0 +1,15 @@
+[Unit]
+Description=A2A (Agent2Agent) server - Jonathan-T agent on 10.20.11.179:8790
+After=network-online.target
+
+[Service]
+User=openclawd
+WorkingDirectory=/home/openclawd/a2a
+EnvironmentFile=/home/openclawd/a2a/a2a.env
+ExecStart=/home/openclawd/a2a/venv/bin/python /home/openclawd/a2a/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

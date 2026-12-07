@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ตัวอย่าง LaunchAgent ให้ A2A peer เปิดเองตอน login
+     วิธีใช้:
+       cp mac/com.jonathan.a2a.plist.example ~/Library/LaunchAgents/com.jonathan.a2a.plist
+       # แก้ path ให้ตรงกับโฟลเดอร์ที่วาง repo (เช่น /Users/<ชื่อ>/jonathanA2A-MAC/mac)
+       launchctl load -w ~/Library/LaunchAgents/com.jonathan.a2a.plist
+     ถอน: launchctl unload -w ~/Library/LaunchAgents/com.jonathan.a2a.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jonathan.a2a</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/CHANGE_ME/jonathanA2A-MAC/mac/venv/bin/python</string>
+    <string>/Users/CHANGE_ME/jonathanA2A-MAC/mac/server.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/CHANGE_ME/jonathanA2A-MAC/mac</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/a2a-mac.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/a2a-mac.err</string>
+</dict>
+</plist>

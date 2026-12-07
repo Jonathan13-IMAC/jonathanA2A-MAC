@@ -1,0 +1,15 @@
+# ความลับ / ของที่สร้างใหม่ได้ — ห้าม commit
+*.env
+!.env.example
+!*.env.example
+.a2a_token
+.a2a_out_token
+.jt_key
+peer_tokens.json
+peers.json
+venv/
+__pycache__/
+*.pyc
+*.zip
+!.gitignore
+.DS_Store
